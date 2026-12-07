@@ -5,8 +5,8 @@ welcome.
 
 This document is for a contributor about to open a pull request to
 rclone-webdav-sync, an unofficial command-line client for sciebo
-(Hochschulcloud.NRW) and other Nextcloud servers. Contributing looks like
-this end to end: set up the toolchain below, follow the rules in
+(Hochschulcloud.NRW) and other Nextcloud servers. Set up the toolchain below,
+follow the rules in
 [What this codebase cares about](#what-this-codebase-cares-about), find the
 right layer for your change in [Where code goes](#where-code-goes), then run
 the checklist in [Before you open a pull request](#before-you-open-a-pull-request).
@@ -127,11 +127,11 @@ still runs everything before a merge either way.
 
 ## Limitations
 
-This document states process rules, not a formal style guide: what it lists
-above is what this codebase's reviewers check for, not an exhaustive style
-manual. The one rule that applies to this document too: if a claim in the
-README (or in this file) stops being true, that is a bug, and the fix
-includes updating the docs, not only the code.
+This document states process rules, not a formal style guide. It lists what
+this codebase's reviewers check for, not an exhaustive style manual. The last
+Style rule applies to this file too: if a claim in the README (or in this
+file) stops being true, that is a bug, and the fix includes updating the docs,
+not only the code.
 <!-- src: CONTRIBUTING.md#style -->
 
 ## Glossary

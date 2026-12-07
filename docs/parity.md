@@ -16,7 +16,7 @@ The desktop client has no backup feature, so `sciebo backup` (restic snapshots o
 
 ## Parity implemented
 
-The table below lists every desktop-client feature this tool matches today, split into five groups so a specific feature is easy to find rather than scanning one long list: account and setup, syncing your files, safety and policies, server features, and monitoring/connection tooling. Each row names the command or setting and how the behavior compares.
+The tables below list every desktop-client feature this tool matches today, in five groups: account and setup, syncing your files, safety and policies, server features, and monitoring/connection tooling. Each row names the command or setting and how the behavior compares.
 <!-- src: parity.md#parity-implemented -->
 
 ### Account and setup
@@ -169,10 +169,11 @@ run touches:
   read but this tool cannot.
 - `ASK_DELETE=1` with `DELETE_FILES_THRESHOLD=100` stops a sync/pull apply
   after 100 deletions (rclone deletes those before it stops; an empty
-  folder over a full one is refused up front); a bisync apply stops when it would delete
-  more than half of the files (rclone bisync's own limit). A `sync` on a
-  terminal asks once; a non-interactive run needs `sync --yes`. `MOVE_TO_TRASH=1` avoids the deletion question for
-  pull/bisync by moving local files into `LOCAL_TRASH_DIR` (or `BACKUP_DIR`).
+  folder over a full one is refused up front); a bisync apply stops when it
+  would delete more than half of the files (rclone bisync's own limit). A
+  `sync` on a terminal asks once; a non-interactive run needs `sync --yes`.
+- `MOVE_TO_TRASH=1` avoids the deletion question for pull/bisync by moving
+  local files into `LOCAL_TRASH_DIR` (or `BACKUP_DIR`).
 <!-- src: parity.md#policy-caveats -->
 
 See the settings reference's [Desktop-parity policies](settings.md) section for every policy default in one place.

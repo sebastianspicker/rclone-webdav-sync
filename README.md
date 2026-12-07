@@ -173,7 +173,13 @@ Completions for bash, zsh, and fish live in `completions/`, generated from `lib/
 bin/sciebo setup --login    # opens the browser; password goes to the keychain
 ```
 
-`--login` prompts for the server base URL (`--url URL` skips the prompt), opens the authorization page, and polls until you grant access. The app password it receives (a password just for this tool, not your main login) is stored in the system's password manager by default (macOS Keychain via `security`, libsecret via `secret-tool`, or `pass`; service `KEYCHAIN_SERVICE`, account `<remote>#plain`), and the rclone config then holds only an obscured empty value. Storing the plaintext means HTTP-backed commands never run `rclone reveal`; a legacy obscured keychain item, kept under the bare `<remote>` account name, is migrated once on first use, and `logout` removes both items. With `KEYCHAIN=0`, `--no-keychain` for one run, or no backend installed, the obscured password lives in the rclone config instead.
+`--login` prompts for the server base URL (`--url URL` skips the prompt), opens the authorization page, and polls until you grant access.
+
+The app password it receives (a password just for this tool, not your main login) is stored in the system's password manager by default: macOS Keychain via `security`, libsecret via `secret-tool`, or `pass`, under service `KEYCHAIN_SERVICE` and account `<remote>#plain`. The rclone config then holds only an obscured empty value.
+
+- Storing the plaintext means HTTP-backed commands never run `rclone reveal`.
+- A legacy obscured keychain item, kept under the bare `<remote>` account name, is migrated once on first use, and `logout` removes both items.
+- With `KEYCHAIN=0`, `--no-keychain` for one run, or no backend installed, the obscured password lives in the rclone config instead.
 <!-- src: README.md#quick-start -->
 
 Or create an app password by hand in sciebo under *Settings → Security → Devices & sessions* (required with two-factor authentication and recommended for third-party clients; see the [sciebo docs](https://docs.sciebo.de/docs/sicherheit/); never use your main password) and provide it in `.env`:
@@ -246,7 +252,7 @@ bin/sciebo schedule install --at-login --profiles work,home
 
 ## Compared with nextcloudcmd
 
-"nextcloudcmd" names two different things in this document: the third-party [`nextcloudcmd`](https://docs.nextcloud.com/server/stable/user_manual/en/desktop/commandline.html) tool that ships with the Nextcloud desktop client packages, discussed below, and this tool's own `sciebo nextcloudcmd` command, which deliberately accepts that external tool's option names for easy migration (see the table's Migration row). Unqualified, "nextcloudcmd" below means the external tool.
+This tool's own `sciebo nextcloudcmd` command deliberately accepts the option names of the third-party [`nextcloudcmd`](https://docs.nextcloud.com/server/stable/user_manual/en/desktop/commandline.html) tool for easy migration (see the table's Migration row). Unqualified, "nextcloudcmd" below means that third-party tool, which ships with the Nextcloud desktop client packages and is discussed below.
 
 It ships with the Nextcloud desktop client packages (Alpine, Debian, Fedora, Ubuntu, the Ubuntu PPA, and Windows). Per its manual, it "performs a single sync run and then exits": it does not repeat synchronizations on its own and does not monitor for file system changes. One invocation syncs one local folder against one remote location (`--path` picks a server subfolder). It is the right tool when you already run the desktop client packages and want one folder synced on demand or from a script.
 <!-- src: README.md#compared-with-nextcloudcmd -->

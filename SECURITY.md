@@ -99,17 +99,17 @@ process on the same machine.
   `rclone config` argv (disable rclone config encryption and re-run).
 - **Residual exposure:** a fatal signal (`SIGKILL`, a crash) that bypasses
   the EXIT/signal cleanup can leave a secret temp file in
-  `${TMPDIR:-/tmp}`. The netrc (`sciebo-http-netrc.*`) is mode 600 and empty
-  between requests (the password is written only for the duration of a
-  call), so a leftover normally holds no secret, but a crash during a
-  request can capture it. The client-key `--config` file
-  (`sciebo-http-key.*`) is mode 600 and is emptied after every request the
-  same way, so it carries the same exposure. The Login Flow response temp
-  (`sciebo-login.*`, `lib/commands/setup.sh`) is registered for exit
-  cleanup and removed on a signal; it is mode 600 under `umask 077` and
-  holds the plaintext app password for the duration of the poll loop, so a
-  `SIGKILL` during that loop can leave it behind. Delete leftovers if you
-  suspect one.
+  `${TMPDIR:-/tmp}`. Delete leftovers if you suspect one.
+  - The netrc (`sciebo-http-netrc.*`) is mode 600 and empty between requests
+    (the password is written only for the duration of a call), so a leftover
+    normally holds no secret, but a crash during a request can capture it.
+  - The client-key `--config` file (`sciebo-http-key.*`) is mode 600 and is
+    emptied after every request the same way, so it carries the same
+    exposure.
+  - The Login Flow response temp (`sciebo-login.*`, `lib/commands/setup.sh`)
+    is registered for exit cleanup and removed on a signal; it is mode 600
+    under `umask 077` and holds the plaintext app password for the duration
+    of the poll loop, so a `SIGKILL` during that loop can leave it behind.
 <!-- src: SECURITY.md#credentials-in-child-processes -->
 
 ### Process arguments and environment
@@ -124,20 +124,20 @@ process on the same machine.
 - `SCIEBO_DEBUG`/`--debug` adds `-v` to curl, whose verbose trace can print
   the `Authorization: Basic ...` request header (base64, trivially
   reversible). Use debug output for support, not for sharing.
-- `keychain_security_store` no longer passes the secret in the macOS
+- `keychain_security_store` does not pass the secret in the macOS
   `security` argv: the command line goes to `security -i` on stdin with the
   secret hex-encoded (`-X`), and the write is verified by reading the item
-  back. The Linux `secret-tool`/`pass` paths use stdin as before. Nothing in
-  the keychain write path is visible in the process table any more.
+  back. The Linux `secret-tool`/`pass` paths use stdin. Nothing in the
+  keychain write path is visible in the process table.
 - `remote_secret_plain` prefers the keychain plaintext slot, so HTTP
-  commands no longer run `rclone reveal` during normal operation. A legacy
-  obscured keychain item is revealed once for the migration. When the
-  secret lives obscured in the rclone config (`KEYCHAIN=0`, no backend, or
-  `--no-keychain`), it is still revealed with `rclone reveal -- <obscured>`,
-  whose reversible value appears in that argv (same same-user caveat);
-  prefer `KEYCHAIN=1`, where the config stores only the obscured empty
-  value and the real secret lives in the platform keychain. `doctor`
-  reports this residual.
+  commands do not run `rclone reveal` during normal operation. A legacy
+  obscured keychain item is revealed once for the migration.
+- When the secret lives obscured in the rclone config (`KEYCHAIN=0`, no
+  backend, or `--no-keychain`), it is still revealed with
+  `rclone reveal -- <obscured>`, whose reversible value appears in that argv
+  (same same-user caveat). Prefer `KEYCHAIN=1`, where the config stores only
+  the obscured empty value and the real secret lives in the platform
+  keychain. `doctor` reports this residual.
 - `nextcloudcmd --password VALUE` and `provision --apppassword PASS` carry
   the secret in the process argv, so it is visible to the same user in a
   process listing; both offer a file-descriptor form (`--password-fd FD`,
