@@ -45,7 +45,7 @@ __pycache__/
 # Internal test suite (not published)
 /tests/
 
-# Private task and integration planning records (public known issues stay tracked)
+# Private task and integration planning records
 /.codex/
 /THINGS_TO_DO_LEDGER.md
 /ALPHA_AUDIT_LEDGER.md
