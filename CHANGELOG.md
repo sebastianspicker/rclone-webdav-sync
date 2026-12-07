@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## Archived - 2026-12-07
+
+- Archived. The repository is no longer maintained; see ARCHIVE.md.
+
 ## [Unreleased]
 
 ### Fixed

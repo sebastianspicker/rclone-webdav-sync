@@ -1,5 +1,7 @@
 # Security model
 
+> **This repository is archived.** It no longer accepts issues, pull requests or security reports, and no fixes will be released. You are welcome to fork it; see [ARCHIVE.md](ARCHIVE.md).
+
 This document is for a security reviewer, or a security-conscious operator
 deciding whether to trust rclone-webdav-sync, an unofficial command-line
 client for sciebo (Hochschulcloud.NRW) and other Nextcloud servers, with a

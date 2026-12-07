@@ -6,6 +6,8 @@
 [![Bash 5.3+](https://img.shields.io/badge/bash-5.3%2B-blue.svg)](#requirements)
 [![rclone >= 1.69](https://img.shields.io/badge/rclone-%E2%89%A5%201.69-4a90d9.svg)](https://rclone.org)
 
+> **Archived proof of concept.** This repository is no longer maintained and is provided "as is", without warranty or support. It shows that folders and git repositories can be synced to sciebo (Hochschulcloud.NRW) and other Nextcloud servers with rclone and shell scripts, instead of relying on the vendor's desktop client. **Alternatives:** [sciebo desktop client (Nextcloud)](https://docs.sciebo.de/en/docs/download/), [rclone bisync](https://rclone.org/bisync/). See [Alternatives](#alternatives).
+
 rclone-webdav-sync is an unofficial command-line client for sciebo (Hochschulcloud.NRW) and other Nextcloud servers, written in Bash. It keeps local folders and git repositories in sync with a Nextcloud server: it talks to the server over WebDAV, the file-access protocol Nextcloud exposes, and uses [rclone](https://rclone.org/webdav/) to do the actual file transfers.
 
 > _Claude was used to polish and proof-read the code and documentation of this repository._
@@ -13,11 +15,13 @@ rclone-webdav-sync is an unofficial command-line client for sciebo (Hochschulclo
 <details>
 <summary>Status and limitations</summary>
 
-rclone-webdav-sync is an independent experimental project for adapting rclone and Nextcloud
-workflows to a command-line environment. Developed independently alongside my main
-professional work. The scripts and configuration are a starting point for review and testing
-in your own storage setup. Some features, including restic backups, still need live-account
-validation; individual commands have narrower documented test coverage.
+Archived proof of concept. rclone-webdav-sync shows that folders and git repositories can be
+synced to sciebo (Hochschulcloud.NRW) and other Nextcloud servers with rclone and shell scripts,
+instead of relying on the vendor's desktop client. It is no longer maintained and is provided
+"as is". The scripts and configuration are a starting point for review and testing in your own
+storage setup. Review and test them before reuse; responsibility for adapting them lies with you.
+Some features, including restic backups, were not validated against a live account; individual
+commands have narrower documented test coverage.
 
 **Disclaimer.** Synchronization can propagate deletions and is not a substitute for
 independent backups. Preview operations, test with disposable files and verify recovery before
@@ -354,7 +358,7 @@ The defaults here are deliberately gentle (`TRANSFERS=2`, `CHECKERS=4`, `TPSLIMI
 
 ## Contributing, security, and development
 
-Bug reports and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) for the full development setup, style, and pre-PR checklist. In short:
+This repository is archived and no longer accepts bug reports or pull requests; see [ARCHIVE.md](ARCHIVE.md). [CONTRIBUTING.md](CONTRIBUTING.md) records the development setup, style, and pre-PR checklist that applied. In short:
 
 ```sh
 make lint         # shellcheck + shfmt, plus a syntax check of tools/screenshots.py
@@ -371,6 +375,15 @@ Report suspected vulnerabilities privately as described in [SECURITY.md](SECURIT
 
 If a launchd agent was installed for the old `scripts/sync.sh` entrypoint, re-run `bin/sciebo schedule install` once; it rewrites the plist to run `bash <project>/bin/sciebo sync --apply --quiet`. `sciebo doctor` and `sciebo schedule status` warn while an installed plist still points at the old entrypoint. A compatibility shim remains at `scripts/sync.sh` (`--apply` means `sync`, `--list` means `list`), and `scripts/nextcloudcmd` forwards to `bin/sciebo nextcloudcmd` for cron jobs and scripts that still call the old nextcloudcmd wrapper; delete both once every machine has been updated.
 <!-- src: README.md#migrating-from-scriptssh -->
+
+## Alternatives
+
+This project is archived. These tools are maintained and cover the same ground.
+
+| Project | What it is | Type | Link |
+|---|---|---|---|
+| sciebo desktop client (Nextcloud) | Official sync client for sciebo | open source | [docs.sciebo.de](https://docs.sciebo.de/en/docs/download/) |
+| rclone bisync | Two-way folder sync built into rclone | open source | [rclone.org](https://rclone.org/bisync/) |
 
 ## License
 

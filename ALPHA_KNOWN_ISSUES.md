@@ -1,5 +1,7 @@
 # Known issues in the alpha
 
+> Written for alpha testers before the repository was archived. The limitations below still apply; no fixes will follow.
+
 Thank you for testing. This page lists what does not work yet, or works in
 a surprising way, and how to get around it. Please read the first section
 before your first sync.
